@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Tropascape.Domain\Tropascape.Domain.csproj" />
+  <Project Path="Tropascape.Data\Tropascape.Data.csproj" />
+  <Project Path="Tropascape.Services\Tropascape.Services.csproj" />
+  <Project Path="Tropascape.WinForms\Tropascape.WinForms.csproj" />
+</Solution>
