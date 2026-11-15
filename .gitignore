@@ -1,0 +1,50 @@
+# Visual Studio and build output
+bin/
+obj/
+publish/
+dist/
+out/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+*.log
+TestResults/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# NuGet
+packages/
+*.nupkg
+project.lock.json
+project.fragment.lock.json
+
+# Secrets and local settings (never commit keys)
+.env
+appsettings.json
+appsettings.*.json
+!appsettings.example.json
+*.pfx
+*.snk
+
+# OS and editor files
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+
+# UI test run logs (dotnet test Tropascape.UITests *> test_results.txt)
+test_results.txt
+
+# Build output log (dotnet build *> build_results.txt)
+build_results.txt
+
+# Installer prerequisites and release output (large binaries, never commit)
+installer/prereqs/*.msi
+
+# Starter files staged for deletion
+_starter_files_to_delete/
