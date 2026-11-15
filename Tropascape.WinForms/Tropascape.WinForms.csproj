@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>Tropascape.WinForms</RootNamespace>
+    <AssemblyName>Tropascape</AssemblyName>
+  </PropertyGroup>
+
+  <!-- Release metadata. Version applies to the installer as well (installer\TropascapeSetup.iss). -->
+  <PropertyGroup>
+    <Product>Tropascape Café ERP</Product>
+    <Company>Tropascape Café</Company>
+    <Version>1.0.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+  </PropertyGroup>
+
+  <!-- Release builds ship without .pdb debug symbols. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <!-- Wire the application icon only when an .ico file is present in Assets (none exists yet). -->
+  <PropertyGroup Condition="Exists('Assets\app.ico')">
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Tropascape.Services\Tropascape.Services.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Assets\tropascape-logo.png" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Condition="Exists('Assets\tropascape-logo.png')" />
+  </ItemGroup>
+
+  <!-- Runtime files the published app needs next to Tropascape.exe. -->
+  <ItemGroup>
+    <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\Tropascape.Data\Database\SchemaAndSeed.sql" Link="Database\SchemaAndSeed.sql" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

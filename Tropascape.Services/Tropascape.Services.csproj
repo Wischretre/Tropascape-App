@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Tropascape.Services</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Tropascape.Domain\Tropascape.Domain.csproj" />
+    <ProjectReference Include="..\Tropascape.Data\Tropascape.Data.csproj" />
+    <PackageReference Include="System.Drawing.Common" Version="8.0.0" />
+    <!-- Inventory PDF report (web components/reports.js uses jsPDF). Community license, free for this use. -->
+    <PackageReference Include="QuestPDF" Version="2024.12.3" />
+    <!-- Inventory Excel report (web components/reports.js uses the xlsx library). MIT license. -->
+    <PackageReference Include="ClosedXML" Version="0.104.2" />
+  </ItemGroup>
+
+</Project>
